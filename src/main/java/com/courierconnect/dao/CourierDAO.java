@@ -9,28 +9,8 @@ import java.util.List;
 
 public class CourierDAO {
 
-    public void create(Courier courier) {
-        String sql = "INSERT INTO courier (name, vehicle_type, available, daily_rate, phone, email, password) VALUES (?, ?, ?, ?, ?, ?, ?)";
-
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, courier.getName());
-            stmt.setString(2, courier.getVehicleType());
-            stmt.setBoolean(3, courier.isAvailable());
-            stmt.setDouble(4, courier.getDailyRate());
-            stmt.setString(5, courier.getPhone());
-            stmt.setString(6, courier.getEmail());
-            stmt.setString(7, courier.getPassword());
-
-            stmt.executeUpdate();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
     public Courier findByEmail(String email) {
+
         String sql = "SELECT * FROM courier WHERE email = ?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -40,16 +20,16 @@ public class CourierDAO {
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                Courier c = new Courier();
-                c.setCourierId(rs.getInt("courier_id"));
-                c.setName(rs.getString("name"));
-                c.setVehicleType(rs.getString("vehicle_type"));
-                c.setAvailable(rs.getBoolean("available"));
-                c.setDailyRate(rs.getDouble("daily_rate"));
-                c.setPhone(rs.getString("phone"));
-                c.setEmail(rs.getString("email"));
-                c.setPassword(rs.getString("password"));
-                return c;
+                return new Courier(
+                        rs.getInt("courier_id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("phone"),
+                        rs.getString("vehicle_type"),
+                        rs.getInt("available"),
+                        rs.getDouble("daily_rate"),
+                        rs.getInt("days_worked")
+                );
             }
 
         } catch (SQLException e) {
@@ -59,26 +39,52 @@ public class CourierDAO {
         return null;
     }
 
-    public Courier findById(int id) {
+    public int create(Courier courier) {
+
+        String sql = "INSERT INTO courier (name, vehicle_type, available, daily_rate) VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            stmt.setString(1, courier.getName());
+            stmt.setString(2, courier.getVehicleType());
+            stmt.setInt(3, courier.getAvailable());
+            stmt.setDouble(4, courier.getDailyRate());
+
+            stmt.executeUpdate();
+
+            ResultSet rs = stmt.getGeneratedKeys();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return -1;
+    }
+    public Courier findById(int courierId) {
+
         String sql = "SELECT * FROM courier WHERE courier_id = ?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setInt(1, id);
+            stmt.setInt(1, courierId);
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                Courier c = new Courier();
-                c.setCourierId(rs.getInt("courier_id"));
-                c.setName(rs.getString("name"));
-                c.setVehicleType(rs.getString("vehicle_type"));
-                c.setAvailable(rs.getBoolean("available"));
-                c.setDailyRate(rs.getDouble("daily_rate"));
-                c.setPhone(rs.getString("phone"));
-                c.setEmail(rs.getString("email"));
-                c.setPassword(rs.getString("password"));
-                return c;
+                return new Courier(
+                        rs.getInt("courier_id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("phone"),
+                        rs.getString("vehicle_type"),
+                        rs.getInt("available"),
+                        rs.getDouble("daily_rate"),
+                        rs.getInt("days_worked")
+                );
             }
 
         } catch (SQLException e) {
@@ -89,6 +95,7 @@ public class CourierDAO {
     }
 
     public List<Courier> findAll() {
+
         List<Courier> list = new ArrayList<>();
         String sql = "SELECT * FROM courier";
 
@@ -97,15 +104,16 @@ public class CourierDAO {
              ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
-                Courier c = new Courier();
-                c.setCourierId(rs.getInt("courier_id"));
-                c.setName(rs.getString("name"));
-                c.setVehicleType(rs.getString("vehicle_type"));
-                c.setAvailable(rs.getBoolean("available"));
-                c.setDailyRate(rs.getDouble("daily_rate"));
-                c.setPhone(rs.getString("phone"));
-                c.setEmail(rs.getString("email"));
-                c.setPassword(rs.getString("password"));
+                Courier c = new Courier(
+                        rs.getInt("courier_id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("phone"),
+                        rs.getString("vehicle_type"),
+                        rs.getInt("available"),
+                        rs.getDouble("daily_rate"),
+                        rs.getInt("days_worked")
+                );
                 list.add(c);
             }
 
@@ -115,4 +123,35 @@ public class CourierDAO {
 
         return list;
     }
+
+    public void updateAvailability(int courierId, int available) {
+
+        String sql = "UPDATE courier SET available = ? WHERE courier_id = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, available);
+            stmt.setInt(2, courierId);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    public void incrementWorkDay(int courierId) {
+
+        String sql = "UPDATE courier SET days_worked = days_worked + 1 WHERE courier_id = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, courierId);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

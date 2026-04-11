@@ -3,20 +3,13 @@ package com.courierconnect.model;
 public class DeliveryTask {
 
     private int taskId;
-    private String description;
-    private String status;
+    private int clientId;
+    private Integer courierId; // pode ser null
     private String pickupLocation;
     private String dropoffLocation;
-    private int clientId;
-    private int courierId;
-    private ClientCompany client;
-    private Courier courier;
+    private String description;
+    private String status; // Pending, Assigned, Completed
 
-    public DeliveryTask() {
-        this.status = "Pending"; // status padrão
-    }
-
-    // Getters e Setters
     public int getTaskId() {
         return taskId;
     }
@@ -25,20 +18,20 @@ public class DeliveryTask {
         this.taskId = taskId;
     }
 
-    public String getDescription() {
-        return description;
+    public int getClientId() {
+        return clientId;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
     }
 
-    public String getStatus() {
-        return status;
+    public Integer getCourierId() {
+        return courierId;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setCourierId(Integer courierId) {
+        this.courierId = courierId;
     }
 
     public String getPickupLocation() {
@@ -57,46 +50,32 @@ public class DeliveryTask {
         this.dropoffLocation = dropoffLocation;
     }
 
-    public int getClientId() {
-        return clientId;
+    public String getDescription() {
+        return description;
     }
 
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public int getCourierId() {
-        return courierId;
+    public String getStatus() {
+        return status;
     }
 
-    public void setCourierId(int courierId) {
-        this.courierId = courierId;
-    }
-
-    public ClientCompany getClient() {
-        return client;
-    }
-
-    public void setClient(ClientCompany client) {
-        this.client = client;
-    }
-
-    public Courier getCourier() {
-        return courier;
-    }
-
-    public void setCourier(Courier courier) {
-        this.courier = courier;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override
     public String toString() {
-        return "Task ID: " + taskId +
-                " | Description: " + description +
-                " | Pickup: " + pickupLocation +
-                " | Dropoff: " + dropoffLocation +
-                " | Status: " + status +
-                " | Client ID: " + clientId +
-                " | Courier ID: " + courierId;
+        return "DeliveryTask{" +
+                "taskId=" + taskId +
+                ", clientId=" + clientId +
+                ", courierId=" + courierId +
+                ", pickupLocation='" + pickupLocation + '\'' +
+                ", dropoffLocation='" + dropoffLocation + '\'' +
+                ", description='" + description + '\'' +
+                ", status='" + status + '\'' +
+                '}';
     }
 }

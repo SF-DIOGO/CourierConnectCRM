@@ -7,16 +7,21 @@ public class ClientCompany {
     private String contactPerson;
     private String phone;
     private String email;
-    private String serviceType;
     private String address;
-    private String password;
 
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
+    // Construtor vazio (necessário para DAO)
+    public ClientCompany() {}
 
-    public ClientCompany() {
+    // Construtor completo (usado no AdminMenu)
+    public ClientCompany(String name, String contactPerson, String phone, String email, String address) {
+        this.name = name;
+        this.contactPerson = contactPerson;
+        this.phone = phone;
+        this.email = email;
+        this.address = address;
     }
 
+    // Getters e Setters
     public int getClientId() {
         return clientId;
     }
@@ -57,14 +62,6 @@ public class ClientCompany {
         this.email = email;
     }
 
-    public String getServiceType() {
-        return serviceType;
-    }
-
-    public void setServiceType(String serviceType) {
-        this.serviceType = serviceType;
-    }
-
     public String getAddress() {
         return address;
     }
@@ -81,7 +78,6 @@ public class ClientCompany {
                 ", contactPerson='" + contactPerson + '\'' +
                 ", phone='" + phone + '\'' +
                 ", email='" + email + '\'' +
-                ", serviceType='" + serviceType + '\'' +
                 ", address='" + address + '\'' +
                 '}';
     }

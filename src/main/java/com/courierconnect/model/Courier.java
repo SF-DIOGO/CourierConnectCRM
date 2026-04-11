@@ -4,30 +4,34 @@ public class Courier {
 
     private int courierId;
     private String name;
-    private String vehicleType;
-    private boolean available;
-    private double dailyRate;
-    private String phone;
-
     private String email;
-    private String password;
+    private String phone;
+    private String vehicleType;
+    private int available;
+    private double dailyRate;
+    private int daysWorked;
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
-
-    // Empty constructor (required for new Courier())
     public Courier() {}
 
-    // Optional full constructor (use only if quiseres)
-    public Courier(String name, String vehicleType, boolean available, double dailyRate, String phone) {
+    public Courier(String name, String email, String phone, String vehicleType, int available, double dailyRate) {
         this.name = name;
+        this.email = email;
+        this.phone = phone;
         this.vehicleType = vehicleType;
         this.available = available;
         this.dailyRate = dailyRate;
+        this.daysWorked = 0;
+    }
+
+    public Courier(int courierId, String name, String email, String phone, String vehicleType, int available, double dailyRate, int daysWorked) {
+        this.courierId = courierId;
+        this.name = name;
+        this.email = email;
         this.phone = phone;
+        this.vehicleType = vehicleType;
+        this.available = available;
+        this.dailyRate = dailyRate;
+        this.daysWorked = daysWorked;
     }
 
     public int getCourierId() {
@@ -54,11 +58,11 @@ public class Courier {
         this.vehicleType = vehicleType;
     }
 
-    public boolean isAvailable() {
+    public int getAvailable() {
         return available;
     }
 
-    public void setAvailable(boolean available) {
+    public void setAvailable(int available) {
         this.available = available;
     }
 
@@ -70,23 +74,27 @@ public class Courier {
         this.dailyRate = dailyRate;
     }
 
+    public int getDaysWorked() {
+        return daysWorked;
+    }
+
+    public void setDaysWorked(int daysWorked) {
+        this.daysWorked = daysWorked;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getPhone() {
         return phone;
     }
 
     public void setPhone(String phone) {
         this.phone = phone;
-    }
-
-    @Override
-    public String toString() {
-        return "Courier{" +
-                "courierId=" + courierId +
-                ", name='" + name + '\'' +
-                ", vehicleType='" + vehicleType + '\'' +
-                ", available=" + available +
-                ", dailyRate=" + dailyRate +
-                ", phone='" + phone + '\'' +
-                '}';
     }
 }

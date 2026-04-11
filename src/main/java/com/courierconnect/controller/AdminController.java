@@ -1,56 +1,42 @@
 package com.courierconnect.controller;
 
-import com.courierconnect.dao.ClientCompanyDAO;
-import com.courierconnect.dao.CourierDAO;
 import com.courierconnect.model.ClientCompany;
-import com.courierconnect.model.Courier;
+import com.courierconnect.service.ClientCompanyService;
 
 import java.util.List;
 
 public class AdminController {
 
-    private final ClientCompanyDAO clientDAO = new ClientCompanyDAO();
-    private final CourierDAO courierDAO = new CourierDAO();
+    private final ClientCompanyService clientCompanyService = new ClientCompanyService();
 
-    public ClientCompany createClient(String name, String address, String phone, String email, String password) {
-        ClientCompany c = new ClientCompany();
-        c.setName(name);
-        c.setAddress(address);
-        c.setPhone(phone);
-        c.setEmail(email);
-        c.setPassword(password);
-
-        clientDAO.create(c);
-
-        ClientCompany saved = clientDAO.findByEmail(email);
-        System.out.println("Client created with ID: " + saved.getClientId());
-        return saved;
+    public void createClientCompany(String name, String contactPerson, String phone, String email, String address) {
+        ClientCompany company = new ClientCompany(name, contactPerson, phone, email, address);
+        clientCompanyService.create(company);
     }
 
-    public Courier createCourier(String name, String vehicleType, boolean available,
-                                 double dailyRate, String phone, String email, String password) {
-
-        Courier c = new Courier();
-        c.setName(name);
-        c.setVehicleType(vehicleType);
-        c.setAvailable(available);
-        c.setDailyRate(dailyRate);
-        c.setPhone(phone);
-        c.setEmail(email);
-        c.setPassword(password);
-
-        courierDAO.create(c);
-
-        Courier saved = courierDAO.findByEmail(email);
-        System.out.println("Courier created with ID: " + saved.getCourierId());
-        return saved;
+    public List<ClientCompany> getAllClients() {
+        return clientCompanyService.findAll();
     }
 
-    public List<ClientCompany> listClients() {
-        return clientDAO.findAll();
+    public ClientCompany getClientById(int clientId) {
+        return clientCompanyService.findById(clientId);
     }
 
-    public List<Courier> listCouriers() {
-        return courierDAO.findAll();
+    public void updateClientCompany(int clientId, String name, String contactPerson, String phone, String email, String address) {
+        ClientCompany company = clientCompanyService.findById(clientId);
+
+        if (company != null) {
+            company.setName(name);
+            company.setContactPerson(contactPerson);
+            company.setPhone(phone);
+            company.setEmail(email);
+            company.setAddress(address);
+
+            clientCompanyService.update(company);
+        }
+    }
+
+    public void deleteClientCompany(int clientId) {
+        clientCompanyService.delete(clientId);
     }
 }

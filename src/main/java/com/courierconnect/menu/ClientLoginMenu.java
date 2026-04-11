@@ -8,10 +8,10 @@ import java.util.Scanner;
 public class ClientLoginMenu {
 
     private final ClientLoginController loginController = new ClientLoginController();
-    private final Scanner scanner = new Scanner(System.in);
 
     public ClientCompany showLogin() {
-        System.out.println("=== Client Login ===");
+        Scanner scanner = new Scanner(System.in);
+
         System.out.print("Email: ");
         String email = scanner.nextLine();
 
@@ -22,6 +22,7 @@ public class ClientLoginMenu {
 
         if (client == null) {
             System.out.println("Invalid email or password.");
+            return null;
         }
 
         return client;

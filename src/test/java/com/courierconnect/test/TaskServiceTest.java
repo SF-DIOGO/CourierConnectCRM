@@ -1,6 +1,5 @@
 package com.courierconnect.test;
 
-import com.courierconnect.model.DeliveryTask;
 import com.courierconnect.service.TaskService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

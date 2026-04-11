@@ -5,15 +5,22 @@ import com.courierconnect.model.Admin;
 
 public class AdminLoginController {
 
-    private AdminControllerDAO adminDAO = new AdminControllerDAO();
+    private final AdminControllerDAO adminDAO = new AdminControllerDAO();
 
-    public boolean login(String username, String password) {
-        Admin admin = adminDAO.findByUsername(username);
+    public boolean login(String email, String password) {
+
+        Admin admin = adminDAO.findByEmail(email);
 
         if (admin == null) {
-            return false; // user not found
+            System.out.println("Admin not found.");
+            return false;
         }
 
-        return admin.getPassword().equals(password);
+        if (!admin.getPassword().equals(password)) {
+            System.out.println("Incorrect password.");
+            return false;
+        }
+
+        return true;
     }
 }

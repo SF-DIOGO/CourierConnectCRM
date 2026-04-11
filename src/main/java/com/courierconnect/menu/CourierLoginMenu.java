@@ -7,21 +7,19 @@ import java.util.Scanner;
 
 public class CourierLoginMenu {
 
-    private final CourierLoginController loginController = new CourierLoginController();
     private final Scanner scanner = new Scanner(System.in);
+    private final CourierLoginController loginController = new CourierLoginController();
 
     public Courier showLogin() {
-        System.out.println("=== Courier Login ===");
-        System.out.print("Email: ");
+
+        System.out.print("Enter your email: ");
         String email = scanner.nextLine();
 
-        System.out.print("Password: ");
-        String password = scanner.nextLine();
-
-        Courier courier = loginController.login(email, password);
+        Courier courier = loginController.login(email);
 
         if (courier == null) {
-            System.out.println("Invalid email or password.");
+            System.out.println("Invalid email.");
+            return null;
         }
 
         return courier;

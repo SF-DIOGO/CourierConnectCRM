@@ -3,10 +3,9 @@ package com.courierconnect.model;
 public class Admin {
 
     private int adminId;
-    private String username;
+    private String name;
+    private String email;
     private String password;
-
-    public Admin() {}
 
     public int getAdminId() {
         return adminId;
@@ -16,12 +15,20 @@ public class Admin {
         this.adminId = adminId;
     }
 
-    public String getUsername() {
-        return username;
+    public String getName() {
+        return name;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {
@@ -30,5 +37,14 @@ public class Admin {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    @Override
+    public String toString() {
+        return "Admin{" +
+                "adminId=" + adminId +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                '}';
     }
 }

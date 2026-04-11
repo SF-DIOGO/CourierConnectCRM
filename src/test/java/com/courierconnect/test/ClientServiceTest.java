@@ -1,13 +1,13 @@
 package com.courierconnect.test;
 
 import com.courierconnect.model.ClientCompany;
-import com.courierconnect.service.ClientService;
+import com.courierconnect.service.ClientCompanyService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class ClientServiceTest {
 
-    private final ClientService service = new ClientService();
+    private final ClientCompanyService service = new ClientCompanyService();
 
     @Test
     public void testFindClientByEmail() {

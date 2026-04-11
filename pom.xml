@@ -23,7 +23,7 @@
       <version>8.0.33</version>
     </dependency>
 
-    <!-- JUnit 5 (opcional, só se quiser usar testes modernos) -->
+    <!-- JUnit 5 (For test) -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
@@ -35,7 +35,6 @@
 
   <build>
     <plugins>
-      <!-- Necessário para rodar JUnit 5 -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>

@@ -1,4 +1,4 @@
-package com.courierconnect.test;
+package com.courierconnect.manualtests;
 
 import com.courierconnect.controller.AdminLoginController;
 
@@ -7,8 +7,8 @@ public class AdminLoginTest {
 
         AdminLoginController loginController = new AdminLoginController();
 
-        String username = "admin";   // replace with your DB value
-        String password = "1234";    // replace with your DB value
+        String username = "admin";
+        String password = "1234";
 
         boolean success = loginController.login(username, password);
 

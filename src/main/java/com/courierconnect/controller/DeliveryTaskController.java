@@ -9,22 +9,20 @@ public class DeliveryTaskController {
 
     private final TaskService taskService = new TaskService();
 
-    public void createTask(String description,
-                           String pickup,
-                           String dropoff,
-                           ClientCompany client,
-                           Courier courier) {
+    public void createTask(String description, String pickup, String dropoff, ClientCompany client) {
 
         DeliveryTask task = new DeliveryTask();
         task.setDescription(description);
         task.setPickupLocation(pickup);
         task.setDropoffLocation(dropoff);
-        task.setClient(client);
-        task.setCourier(courier);
         task.setClientId(client.getClientId());
-        task.setCourierId(courier.getCourierId());
+        task.setCourierId(null);
         task.setStatus("Pending");
 
-        taskService.addTask(task);
+        taskService.createTask(task);
+    }
+
+    public void assignCourier(int taskId, int courierId) {
+        taskService.assignCourier(taskId, courierId);
     }
 }
